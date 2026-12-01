@@ -1,0 +1,33 @@
+set positional-arguments
+
+# List available commands.
+default:
+    @just --list
+
+# Run one part of a day's solution, e.g. `just run day1 2`.
+run day part kind *args:
+    roc {{ args }} src/{{ day }}/main.roc {{ part }} {{ kind }}
+
+# Re-run one part of a day's solution whenever a file in its directory changes.
+dev day part kind *args:
+    watchexec -c --watch src/{{ day }} -- just run {{ day }} {{ part }} {{ kind }} {{ args }}
+
+# Build an optimized binary for a day into build/.
+build day:
+    mkdir -p build
+    roc build --opt=speed src/{{ day }}/main.roc --output=build/{{ day }}
+
+# Type-check every day.
+check day *args:
+    roc check  {{ args }} src/{{ day }}/main.roc
+
+# Run a day's `expect` tests.
+test day *args:
+    roc test {{ args }} src/{{ day }}/main.roc
+
+fmt:
+    roc fmt src
+
+# Fail if any file needs formatting.
+fmt-check:
+    roc fmt --check src
