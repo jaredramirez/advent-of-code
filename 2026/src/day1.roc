@@ -49,3 +49,5 @@ expect part1(sample) == Ok(186276)
 expect part1(full) == Ok(99912526)
 expect part2(sample) == Ok(193050)
 expect part2(full) == Ok(544753692)
+
+main! = |_args| {}
