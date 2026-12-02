@@ -1,23 +1,5 @@
-import pf.OsStr
-import pf.Stderr
-import pf.Stdout
-
-import "./Day1/sample.txt" as sample : Str
-import "./Day1/full.txt" as full : Str
-
-Day1 := {}.{
-	run : [Part1, Part2], [Sample, Full] -> Try(U32, [BadNumStr])
-	run = |part, input| {
-		input_str = match input {
-			Sample => sample
-			Full => full
-		}
-		match part {
-			Part1 => part1(input_str)
-			Part2 => part2(input_str)
-		}
-	}
-}
+import "./day1/sample.txt" as sample : Str
+import "./day1/full.txt" as full : Str
 
 parse : Str -> Try(List((U32, U32)), [BadNumStr])
 parse = |input|
@@ -62,3 +44,8 @@ part2 = |input| {
 		.fold(1, |acc, cur| acc * cur)
 	Ok(result)
 }
+
+expect part1(sample) == Ok(186276)
+expect part1(full) == Ok(99912526)
+expect part2(sample) == Ok(193050)
+expect part2(full) == Ok(544753692)

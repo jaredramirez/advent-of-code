@@ -4,26 +4,17 @@ set positional-arguments
 default:
     @just --list
 
-# Run one part of a day's solution, e.g. `just run day1 2`.
-run day part kind *args:
-    roc {{ args }} src/main.roc {{ day }} {{ part }} {{ kind }}
+# Run a day's `expect`s, e.g. `just test 1`.
+test day *args:
+    roc test --verbose {{ args }} src/day{{ day }}.roc
 
-# Re-run one part of a day's solution whenever a file in its directory changes.
-dev day part kind *args:
-    watchexec -c --watch src -- just run {{ day }} {{ part }} {{ kind }} {{ args }}
+# Re-run a day's `expect`s whenever a source file changes, e.g. `just dev 1`.
+dev day *args:
+    roc test --verbose --watch {{ args }} src/day{{ day }}.roc
 
-# Build an optimized binary
-build:
-    mkdir -p build
-    roc build --opt=speed src/main.roc --output=build/main
-
-# Type-check every day.
-check *args:
-    roc check  {{ args }} src/main.roc
-
-# Run a day's `expect` tests.
-test *args:
-    roc test {{ args }} src/main.roc
+# Run every day's `expect`s (this also type-checks them).
+test-all *args:
+    for f in src/day*.roc; do roc test {{ args }} "$f" || exit 1; done
 
 fmt:
     roc fmt src

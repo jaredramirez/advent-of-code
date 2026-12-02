@@ -49,7 +49,7 @@ in
   # One command per line: devenv runs this with `set -e`, which ignores a
   # failure inside an `&&` list, so `a && b && c` could never fail
   enterTest = ''
-    just check
+    just test-all
     just fmt-check
   '';
 }
