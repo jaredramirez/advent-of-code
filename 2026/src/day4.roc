@@ -101,8 +101,12 @@ part1 = |input| {
 
 part2 : Str -> Try(U64, _)
 part2 = |input| {
-	_lines = parse(input)?
-	Ok(0)
+	joined_input = input
+		.split_on("\n")
+		|> Str.join_with("")
+	out = part1(joined_input)
+	# dbg ("out", out)
+	out
 }
 
 expect parse(
@@ -132,5 +136,23 @@ expect part1(
 	\\o?g?b?
 ) == Ok(3)
 expect part1(full) == Ok(7968)
+
+expect part2(
+	\\rro??
+	\\?g
+	\\?g???
+	\\??r?????
+	\\??g?
+	\\??
+	\\yy?v?o
+	\\???v
+	\\b?g??
+	\\?y??v?or
+	\\????r?o
+	\\??
+	\\?????
+	\\?r??v?r
+) == Ok(16)
+expect part2(full) == Ok(1978)
 
 main! = |_args| {}
