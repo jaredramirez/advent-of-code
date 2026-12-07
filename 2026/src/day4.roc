@@ -40,13 +40,13 @@ part1 = |input| {
 
 		for slot_size in 1..=instruction_len {
 			var $slot = instruction.sublist({ start: 0, len: slot_size })
-			slot_len = $slot.len()
 
 			chunks = instruction.chunks_of($slot.len()).drop_first(1)
 
+			# todo: $saw_mismatch is clunky
 			var $saw_mismatch = False
 			for chunk in chunks {
-				for i in 0..<slot_len {
+				for i in 0..<slot_size {
 					slot_val = $slot.get(i)?
 					chunk_val = chunk.get(i) ?? W
 
@@ -59,37 +59,14 @@ part1 = |input| {
 						break
 					}
 				}
+				if ($saw_mismatch) break
 			}
 
-			if $saw_mismatch {
+			if ($saw_mismatch) {
 				# mismatch
 				# continue loop
-				if slot_size == instruction_len {
-					crash "not solvable"
-				}
 			} else {
-				# fill in wilds
-				for j in 0..<slot_len {
-					if j != 0 {
-						cur_i = slot_len - 1 - j
-						prev_i = cur_i + 1
-
-						cur = $slot.get(cur_i)?
-
-						if cur == W {
-							prev = $slot.get(prev_i)?
-							$slot = $slot.set(cur_i, prev)?
-						}
-					}
-				}
-
-				first = $slot.get(0)?
-				if $slot.all(|v| v == first) {
-					$num_instruction = $num_instruction + 1
-				} else {
-					$num_instruction = $num_instruction + $slot.len()
-				}
-
+				$num_instruction = $num_instruction + $slot.len()
 				break
 			}
 		}
